@@ -1,0 +1,358 @@
+@import "tailwindcss";
+
+/* Tailwind-এর color/font token গুলো CSS variable-এ বাঁধা, তাই light/dark আলাদা class ছাড়াই বদলায় */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-subtle: var(--subtle);
+  --color-surface: var(--surface);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+:root {
+  --bg: #fafaf9;
+  --subtle: #f2f2f0;
+  --surface: #ffffff;
+  --line: #e4e4e0;
+  --ink: #1c1917;
+  --muted: #57534e;
+  --accent: #176b5b;
+  --accent-soft: rgba(23, 107, 91, 0.1);
+  --on-accent: #ffffff;
+  --glow: rgba(23, 107, 91, 0.06);
+  --nav-bg: #ffffff;
+  --hero-bg: #f8faf9;
+  --about-bg: #ffffff;
+  --skills-bg: #eef4f0;
+  --projects-bg: #f7f5f0;
+  --experience-bg: #f1f3f5;
+  --education-bg: #ffffff;
+  --contact-bg: #eaf2ee;
+  --footer-bg: #202923;
+  --shadow: 0 1px 2px rgba(28, 25, 23, 0.04), 0 8px 24px -12px rgba(28, 25, 23, 0.12);
+  --shadow-hover: 0 2px 4px rgba(28, 25, 23, 0.05), 0 18px 36px -14px rgba(28, 25, 23, 0.2);
+  color-scheme: light;
+}
+
+.dark {
+  --bg: #0c0c0d;
+  --subtle: #121214;
+  --surface: #17171a;
+  --line: #27272a;
+  --ink: #f4f4f5;
+  --muted: #a1a1aa;
+  --accent: #56b79f;
+  --accent-soft: rgba(86, 183, 159, 0.14);
+  --on-accent: #04201d;
+  --glow: rgba(86, 183, 159, 0.05);
+  --nav-bg: #121815;
+  --hero-bg: #121917;
+  --about-bg: #151a18;
+  --skills-bg: #18221e;
+  --projects-bg: #211f1a;
+  --experience-bg: #1b2024;
+  --education-bg: #151918;
+  --contact-bg: #17261f;
+  --footer-bg: #0b100d;
+  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 8px 24px -12px rgba(0, 0, 0, 0.6);
+  --shadow-hover: 0 2px 4px rgba(0, 0, 0, 0.5), 0 18px 36px -14px rgba(0, 0, 0, 0.8);
+  color-scheme: dark;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-weight: 400;
+  line-height: 1.65;
+  letter-spacing: -0.005em;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+section { transition: background-color 0.3s, color 0.3s; }
+#top { background: var(--hero-bg); }
+#about { background: var(--about-bg); }
+#skills { background: var(--skills-bg); }
+#projects { background: var(--projects-bg); }
+#experience { background: var(--experience-bg); }
+#education { background: var(--education-bg); }
+#contact { background: var(--contact-bg); }
+
+.site-header { background: var(--nav-bg); }
+.site-footer { background: var(--footer-bg); color: #f3f6f4; }
+.site-footer .text-ink { color: #f3f6f4; }
+.site-footer .text-muted { color: #b7c5bd; }
+.site-footer .icon-btn,
+.site-footer .btn-ghost {
+  background: transparent;
+  color: #dce8e1;
+  border-color: rgba(220, 232, 225, 0.24);
+}
+.site-footer .icon-btn:hover,
+.site-footer .btn-ghost:hover {
+  color: #ffffff;
+  border-color: var(--accent);
+}
+
+/* Typography base: @layer base-এ আছে, তাই Tailwind class (font-bold ইত্যাদি) সবসময় এগুলোকে override করতে পারে */
+@layer base {
+  html, button, input, textarea, select { font-family: var(--font-sans); }
+  h1, h2, h3, h4 { text-wrap: balance; }
+  h1 { font-weight: 800; letter-spacing: -0.035em; }
+  h2 { font-weight: 600; letter-spacing: -0.025em; }
+  h3, h4 { font-weight: 600; letter-spacing: -0.015em; }
+  p { text-wrap: pretty; }
+}
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+::selection { background: var(--accent-soft); }
+
+/* ---------- Keyframes ---------- */
+@keyframes rise-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+@keyframes ping-soft { 0% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.5); } 70%, 100% { box-shadow: 0 0 0 8px rgba(34, 197, 94, 0); } }
+@keyframes modal-in { from { opacity: 0; transform: translateY(16px) scale(0.98); } to { opacity: 1; transform: none; } }
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+
+/* ---------- Layout helpers ---------- */
+.container-x { max-width: 1100px; margin-inline: auto; padding-inline: 1.25rem; }
+.hero-glow { background: transparent; }
+
+/* ---------- Cards ---------- */
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 1.1rem;
+  box-shadow: var(--shadow);
+  transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.3s, border-color 0.3s;
+}
+.card-hover:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); border-color: color-mix(in srgb, var(--accent) 45%, var(--line)); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: 0.75rem;
+  padding: 0.7rem 1.2rem;
+  font-size: 0.9rem;
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s, color 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:active { transform: none; }
+.btn-sm { padding: 0.55rem 0.9rem; font-size: 0.82rem; border-radius: 0.65rem; }
+.btn-primary { background: var(--ink); color: var(--bg); }
+.btn-primary:hover { background: var(--accent); color: var(--on-accent); box-shadow: 0 10px 20px -10px var(--accent); }
+.btn-ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+.btn-ghost:hover { border-color: var(--ink); box-shadow: var(--shadow); }
+.btn-disabled, .btn-disabled:hover { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; border-color: var(--line); }
+.btn:disabled { opacity: 0.6; cursor: not-allowed; transform: none; }
+
+.icon-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  border-radius: 0.7rem;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--muted);
+  transition: transform 0.2s, color 0.2s, border-color 0.2s, background-color 0.2s;
+}
+.icon-btn:hover { color: var(--accent); border-color: var(--accent); transform: translateY(-2px); }
+
+/* ---------- Chips ---------- */
+.chip {
+  display: inline-block;
+  border: 1px solid var(--line);
+  background: var(--subtle);
+  color: var(--ink);
+  border-radius: 999px;
+  padding: 0.28rem 0.75rem;
+  font-size: 0.78rem;
+  font-weight: 500;
+  transition: border-color 0.2s, color 0.2s, background-color 0.2s, transform 0.2s;
+}
+.chip:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-soft); transform: translateY(-1px); }
+
+/* ---------- Nav ---------- */
+.nav-link { position: relative; padding: 0.4rem 0.7rem; font-size: 0.88rem; font-weight: 500; color: var(--muted); border-radius: 0.5rem; transition: color 0.2s, background-color 0.2s; }
+.nav-link:hover { color: var(--ink); background: var(--subtle); }
+.nav-link[aria-current="true"] { color: var(--ink); background: var(--subtle); }
+.nav-link[aria-current="true"]::after { content: ""; position: absolute; left: 0.7rem; right: 0.7rem; bottom: 0.1rem; height: 2px; border-radius: 2px; background: var(--accent); }
+.nav-active-underline { position: absolute; left: 0.7rem; right: 0.7rem; bottom: 0.1rem; height: 2px; border-radius: 2px; background: var(--accent); }
+.nav-link[aria-current="true"]::after { display: none; }
+.hero-profile { will-change: transform; }
+.back-to-top { background: var(--surface); color: var(--accent); }
+.back-to-top:hover { color: var(--accent); border-color: var(--accent); }
+
+body, section, .card, .icon-btn, .btn-ghost, .chip, input, textarea {
+  transition-property: background-color, color, border-color, box-shadow;
+  transition-duration: 0.3s;
+}
+
+/* ---------- Motion ---------- */
+.rise { opacity: 0; animation: rise-in 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) forwards; animation-delay: calc(var(--i, 0) * 110ms + 100ms); }
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1); transition-delay: var(--d, 0ms); }
+.reveal.in { opacity: 1; transform: none; }
+.live-dot { animation: ping-soft 2s infinite; }
+.modal-panel { animation: modal-in 0.28s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.modal-backdrop { animation: fade-in 0.2s ease; }
+.zoom-img { transition: transform 0.6s cubic-bezier(0.2, 0.8, 0.2, 1); }
+.group:hover .zoom-img { transform: scale(1.05); }
+
+/* ---------- Skill train ---------- */
+@keyframes train-move { to { transform: translateX(-50%); } }
+
+.skill-row-label {
+  margin: 0;
+  color: #263d31;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.skill-row {
+  display: grid;
+  grid-template-columns: minmax(12rem, 30%) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+}
+.skill-row-heading { display: flex; align-items: center; gap: 0.75rem; }
+.skill-row-icon {
+  display: grid;
+  width: 2.5rem;
+  height: 2.5rem;
+  place-items: center;
+  flex: 0 0 auto;
+  border: 1px solid #c2d2c6;
+  border-radius: 0.8rem;
+  background: #d6e0da;
+  color: #355c43;
+}
+.skill-row-marquee { min-width: 0; width: 100%; }
+.skills-rail {
+  position: relative;
+  width: 100%;
+  height: 1.5rem;
+  margin: 2rem 0 2.5rem;
+}
+.skills-rail-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: color-mix(in srgb, var(--accent) 45%, var(--line));
+}
+.skills-rail-line:first-child { top: 0.25rem; }
+.skills-rail-line:nth-child(2) { bottom: 0.25rem; }
+.skills-rail-dot {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: calc(100% - 0.5rem);
+  height: 0.5rem;
+  transform: translateY(-50%);
+  animation: skills-rail-travel 4.5s ease-in-out infinite alternate;
+  will-change: transform;
+}
+.skills-rail-dot::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--accent);
+  box-shadow: 0 0 0 3px var(--accent-soft), 0 0 18px color-mix(in srgb, var(--accent) 80%, transparent);
+  transform: translateY(-50%);
+}
+@keyframes skills-rail-travel {
+  from { transform: translateX(0) translateY(-50%); }
+  to { transform: translateX(100%) translateY(-50%); }
+}
+.train-wrap {
+  overflow: hidden;
+  padding-block: 0.6rem;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+}
+.train { display: flex; width: max-content; animation: train-move var(--dur, 40s) linear infinite; will-change: transform; }
+.train-set { display: flex; flex: 0 0 auto; gap: 1.25rem; padding-right: 1.25rem; }
+.train-reverse { animation-direction: reverse; }
+.train-wrap:hover .train { animation-play-state: paused; }
+
+.train-car {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.85rem 1.4rem;
+  border-radius: 0.9rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  white-space: nowrap;
+  user-select: none;
+  color: #263d31;
+  background: #d6e0da;
+  border: 1.5px solid #c2d2c6;
+  box-shadow: 0 2px 6px rgba(38, 61, 49, 0.08);
+  transition: transform 0.25s, background-color 0.25s, box-shadow 0.25s, border-color 0.25s;
+}
+.train-car:hover {
+  transform: translateY(-4px);
+  background: #c5d5ca;
+  border-color: #b4c8b9;
+  box-shadow: 0 10px 20px -12px rgba(38, 61, 49, 0.42);
+}
+.train-dot { width: 0.6rem; height: 0.6rem; border-radius: 999px; background: #355c43; }
+
+.dark .skill-row-label { color: #c5d5ca; }
+.dark .skill-row-icon,
+.dark .train-car {
+  color: #d6e0da;
+  background: #263d31;
+  border-color: #355c43;
+}
+.dark .skill-row-icon { color: #c5d5ca; }
+.dark .train-car:hover {
+  background: #355c43;
+  border-color: #547a61;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .rise, .reveal { opacity: 1 !important; transform: none !important; }
+  /* motion বন্ধ থাকলে train না চলে সাজানো grid-এর মতো দেখাবে */
+  .train { width: auto; flex-wrap: wrap; justify-content: center; row-gap: 0.9rem; padding-inline: 1.25rem; }
+  .train-set[data-dup] { display: none; }
+  .train-wrap { -webkit-mask-image: none; mask-image: none; }
+  .hero-profile { transform: none !important; }
+  .skills-rail-dot { animation: none; transform: translateY(-50%); }
+
+}
+
+@media (max-width: 767px) {
+  .skill-row {
+    grid-template-columns: 1fr;
+    gap: 0.35rem;
+  }
+  .skill-row-marquee { width: 100%; }
+}
