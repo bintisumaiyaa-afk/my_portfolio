@@ -34,3 +34,4 @@ npm run dev              # http://localhost:5173
   Environment variable: `VITE_API_URL` = তোমার deployed backend URL।
 - Backend: Render/Railway-এ Root Directory = `backend`, Start command = `npm start`.
   `.env`-এর সব variable ওখানে দাও, আর `CLIENT_ORIGIN` = তোমার Vercel URL।
+  https://binti129.vercel.app/
